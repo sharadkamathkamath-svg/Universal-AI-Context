@@ -1,0 +1,64 @@
+---
+title: API Patterns
+description: REST API and backend patterns
+globs: ["**/api/**", "**/server/**", "**/routes/**", "**/*.py"]
+alwaysApply: false
+---
+
+# API Patterns
+
+## REST Conventions
+
+- GET: Retrieve resource
+- POST: Create resource
+- PUT: Replace resource
+- PATCH: Partial update
+- DELETE: Remove resource
+
+## Response Format
+
+```json
+{
+  "success": true,
+  "data": {},
+  "error": null,
+  "meta": { "pagination": {} }
+}
+```
+
+## Status Codes
+
+- 200: Success
+- 201: Created
+- 400: Bad Request
+- 401: Unauthorized
+- 403: Forbidden
+- 404: Not Found
+- 500: Server Error
+
+## Validation
+
+- Validate all inputs at boundaries
+- Use Zod or similar for schema validation
+- Return descriptive error messages
+- Sanitize user input
+
+## Error Handling
+
+```typescript
+try {
+  // Operation
+} catch (error) {
+  // Log error with context
+  // Return appropriate status code
+  // Don't expose internal details
+}
+```
+
+## Security
+
+- Parameterized queries (prevent SQL injection)
+- Input sanitization (prevent XSS)
+- Rate limiting
+- Authentication/Authorization checks
+- HTTPS only

@@ -1,0 +1,65 @@
+---
+title: React Patterns
+description: React patterns from ANTIGRAVITY v4.2
+globs: ["**/*.tsx", "**/*.jsx"]
+alwaysApply: false
+---
+
+# React Patterns (ANTIGRAVITY v4.2)
+
+## 4-State Pattern (MANDATORY)
+
+Every async operation MUST handle:
+1. Loading - Show skeleton/spinner
+2. Error - Show error message with retry
+3. Empty - Show empty state
+4. Success - Show content
+
+```tsx
+if (isLoading) return <Skeleton />;
+if (error) return <ErrorState onRetry={refetch} />;
+if (!data?.length) return <EmptyState />;
+return <List data={data} />;
+```
+
+## AbortController Cleanup
+
+Required for manual fetches:
+```tsx
+useEffect(() => {
+  const controller = new AbortController();
+  fetch(url, { signal: controller.signal });
+  return () => controller.abort();
+}, []);
+```
+
+## UI Component Standards
+
+### Controlled Inputs
+- Always use `value` + `onChange`
+- Avoid `defaultValue` in forms
+
+### 4 Visual States
+Every interactive component needs:
+- Default
+- Focus (ring/border)
+- Error (red border + text)
+- Disabled (opacity + cursor)
+
+### Modals
+- Focus trap required
+- ESC to close
+- Return focus to trigger
+- Lock body scroll
+
+### Tables
+- Client-side sort/filter: < 100 records
+- Server-side: > 1000 records
+
+## Accessibility
+
+- `<button>` for actions, `<a>` for navigation
+- All inputs need labels
+- Focus must be visible
+- Color contrast: 4.5:1 (normal), 3:1 (large)
+- Never color-only indicators

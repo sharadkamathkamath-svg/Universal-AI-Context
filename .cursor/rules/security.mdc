@@ -1,0 +1,51 @@
+---
+title: Security Standards
+description: Security standards from ANTIGRAVITY v4.2
+globs: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"]
+alwaysApply: true
+---
+
+# Security Standards (ANTIGRAVITY v4.2)
+
+## AuthZ > AuthN
+
+- "User owns resource" not just "User logged in"
+- Always verify ownership: `resource.ownerId === user.id`
+- Check tenant isolation: `resource.tenantId === user.tenantId`
+
+## Rate Limiting
+
+Required on all public endpoints:
+- Return HTTP 429 with `Retry-After` header
+- Auth endpoints: 5 attempts / 15 min
+- Public API: 20 requests / min
+
+## CORS Configuration
+
+- Explicit allowlist only
+- NO wildcards (`*`) in production
+- Never reflect `Origin` header
+
+## Content Security Policy
+
+- No `unsafe-inline` for scripts
+- No `unsafe-eval`
+- Whitelist script sources explicitly
+
+## SQL Injection Prevention
+
+- Parameterized queries ONLY
+- Never concatenate user input into SQL
+- Use ORMs (Prisma, Drizzle)
+
+## Input Validation
+
+- Validate at API boundaries (Zod recommended)
+- Sanitize output for HTML
+- Never trust client-side validation alone
+
+## Secrets
+
+- Never hardcode secrets
+- Use environment variables
+- Never log secrets or PII

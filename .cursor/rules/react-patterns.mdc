@@ -1,0 +1,55 @@
+---
+title: React Patterns
+description: React/Next.js patterns and best practices
+globs: ["**/*.tsx", "**/*.jsx", "**/components/**", "**/app/**"]
+alwaysApply: false
+---
+
+# React Patterns
+
+## Component Design
+
+- Single responsibility per component
+- Use Server Components by default (Next.js 14+)
+- Client Components only for interactivity
+- Implement error boundaries
+- Handle loading and error states
+
+## State Management Hierarchy
+
+1. **Server State** → React Query / TanStack Query
+2. **URL State** → searchParams (shareable)
+3. **Global State** → Zustand (rarely needed)
+4. **Context** → Shared but not global
+5. **Local State** → Default choice
+
+## Performance
+
+- Profile before optimizing
+- React.memo only after measuring
+- Lazy loading for heavy components
+- next/image for images
+
+## TypeScript
+
+- Strict mode (no `any`)
+- Proper generics for reusable code
+- Infer when possible, explicit at boundaries
+
+## Hooks Rules
+
+- Only call at top level
+- Only call from React functions
+- Extract reusable logic to custom hooks
+- Use `useCallback` for event handlers passed as props
+- Use `useMemo` for expensive computations
+
+## File Organization
+
+```
+components/
+├── ComponentName/
+│   ├── index.tsx
+│   ├── ComponentName.tsx
+│   └── ComponentName.test.tsx
+```

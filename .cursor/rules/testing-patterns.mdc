@@ -1,0 +1,57 @@
+---
+title: Testing Patterns
+description: Testing standards and patterns
+globs: ["**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "**/__tests__/**"]
+alwaysApply: false
+---
+
+# Testing Patterns
+
+## Testing Pyramid
+
+1. **Unit Tests** (majority) - Test functions in isolation
+2. **Integration Tests** - Test modules working together
+3. **E2E Tests** (few) - Test critical user flows
+
+## AAA Pattern
+
+```typescript
+describe('ComponentName', () => {
+  it('should do something', () => {
+    // Arrange - Setup test data
+    const input = { /* ... */ };
+
+    // Act - Execute the function
+    const result = functionUnderTest(input);
+
+    // Assert - Verify the result
+    expect(result).toBe(expected);
+  });
+});
+```
+
+## Test Naming
+
+- `should [do something] when [condition]`
+- Be descriptive and specific
+- Test one thing per test
+
+## Mocking
+
+- Mock external dependencies
+- Use `vi.mock()` for Vitest
+- Reset mocks between tests
+- Prefer dependency injection
+
+## Coverage
+
+- Aim for high coverage on critical paths
+- Don't chase 100% blindly
+- Test edge cases and error paths
+
+## React Testing Library
+
+- Query by role, label, or text (not implementation)
+- Use `userEvent` for interactions
+- Test behavior, not implementation
+- Avoid testing internal state

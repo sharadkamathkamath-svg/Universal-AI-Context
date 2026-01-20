@@ -1,0 +1,29 @@
+{
+  "$schema": "https://cursor.sh/schema/cursor.json",
+  "version": "1.0",
+  "name": "Claude Code Standards Framework + ANTIGRAVITY v4.2",
+  "description": "Auto-generated from .claude/",
+  "rules": {
+    "enabled": true,
+    "directory": "rules",
+    "files": [
+      "standards.mdc",
+      "security.mdc",
+      "react.mdc"
+    ]
+  },
+  "mentions": {
+    "enabled": true,
+    "aliases": {
+      "@standards": "rules/standards.mdc",
+      "@security": "rules/security.mdc",
+      "@react": "rules/react.mdc"
+    }
+  },
+  "source": {
+    "framework": "Claude Code Standards Framework",
+    "version": "1.0",
+    "antigravityVersion": "4.2",
+    "truthDirectory": ".claude/"
+  }
+}

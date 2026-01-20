@@ -1,0 +1,53 @@
+---
+title: Code Standards
+description: Global coding standards from Claude Code Standards Framework + ANTIGRAVITY v4.2
+globs: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.py"]
+alwaysApply: true
+---
+
+# Code Standards
+
+## Prime Directive (ANTIGRAVITY v4.2)
+
+- Code is NOT "done" until tests pass
+- If linter complains, task is INCOMPLETE
+- Bugs that reach production MUST get regression tests
+- Error handling: STOP → ANALYZE → EXPLAIN → FIX → VERIFY
+
+## Clean Code Principles
+
+- **SRP**: Single Responsibility - each function/class does ONE thing
+- **DRY**: Don't Repeat Yourself - extract duplicates
+- **KISS**: Keep It Simple - simplest solution that works
+- **YAGNI**: You Aren't Gonna Need It - don't build unused features
+
+## Naming Rules
+
+- Variables: Reveal intent (`userCount` not `n`)
+- Functions: Verb + noun (`getUserById()`)
+- Booleans: Question form (`isActive`, `hasPermission`)
+- Constants: SCREAMING_SNAKE (`MAX_RETRY_COUNT`)
+
+## Function Rules
+
+- Max 20 lines (ideally 5-10)
+- One thing per function
+- Max 3 arguments (prefer 0-2)
+- No unexpected side effects
+- Use guard clauses for early returns
+
+## Performance Rules
+
+- No N+1 queries - use JOINs or batching
+- All list endpoints require pagination
+- Profile before memoizing
+
+## Anti-Patterns
+
+Avoid:
+- Commenting every line
+- Helper for one-liner
+- Deep nesting
+- Magic numbers
+- God functions
+- Premature optimization
